@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Núcleo Contábil V5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-row">
+        <div class="logo-box">N</div>
+        <div>
+          <h1>Núcleo Contábil</h1>
+          <p>Versão 5 • sistema demonstrativo avançado</p>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <strong>Acesso demonstrativo</strong>
+        <span>E-mail: admin@nucleocontabil.com</span>
+        <span>Senha: 123456</span>
+      </div>
+
+      <div class="form-grid single">
+        <div class="field">
+          <label>E-mail</label>
+          <input id="loginEmail" type="email" value="admin@nucleocontabil.com" />
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input id="loginPassword" type="password" value="123456" />
+        </div>
+      </div>
+
+      <button id="loginBtn" class="btn btn-primary btn-full">Entrar</button>
+      <p id="loginError" class="error-text hidden">Credenciais inválidas.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-row sidebar-brand">
+        <div class="logo-box">N</div>
+        <div>
+          <div class="brand-title">Núcleo Contábil</div>
+          <div class="brand-subtitle">Operação interna</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-screen="dashboard">Dashboard</button>
+        <button class="nav-item" data-screen="clients">Clientes</button>
+        <button class="nav-item" data-screen="tasks">Tarefas</button>
+        <button class="nav-item" data-screen="pending">Pendências</button>
+        <button class="nav-item" data-screen="documents">Documentos</button>
+        <button class="nav-item" data-screen="knowledge">Biblioteca</button>
+        <button class="nav-item" data-screen="copilot">Copiloto IA</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <p class="mini-label">Usuário</p>
+          <p class="mini-value">Administrador</p>
+          <button id="logoutBtn" class="btn btn-ghost btn-small">Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Resumo operacional em tempo real do escritório</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="seedDataBtn" class="btn btn-ghost">Popular exemplo</button>
+          <button id="resetDataBtn" class="btn btn-ghost">Resetar dados</button>
+        </div>
+      </header>
+
+      <section id="screen-dashboard" class="screen active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">PAINEL OPERACIONAL</p>
+            <h3>Controle clientes, tarefas, pendências, documentos e conhecimento em um único lugar.</h3>
+            <p>Esta versão já inclui edição de registros, filtros, documentos, biblioteca operacional e um copiloto interno simulado.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Clientes</span>
+            <strong id="statClients" class="stat-value">0</strong>
+            <span class="stat-meta">cadastros ativos</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tarefas abertas</span>
+            <strong id="statOpenTasks" class="stat-value">0</strong>
+            <span class="stat-meta">em andamento</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pendências críticas</span>
+            <strong id="statCriticalPending" class="stat-value">0</strong>
+            <span class="stat-meta">atenção imediata</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Documentos</span>
+            <strong id="statDocuments" class="stat-value">0</strong>
+            <span class="stat-meta">arquivos cadastrados</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header"><h4>Clientes recentes</h4></div>
+            <div id="dashboardClients" class="list-stack"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h4>Tarefas por status</h4></div>
+            <div id="dashboardTaskStatus" class="list-stack"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h4>Pendências recentes</h4></div>
+            <div id="dashboardPending" class="list-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-clients" class="screen">
+        <div class="section-header">
+          <div>
+            <h3>Clientes</h3>
+            <p>Cadastre, filtre e edite clientes.</p>
+          </div>
+          <div class="filter-inline">
+            <select id="clientFilterRisk">
+              <option value="">Todos os riscos</option>
+              <option>Baixo</option>
+              <option>Médio</option>
+              <option>Alto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Novo cliente</h4></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Nome do cliente</label>
+              <input id="clientName" type="text" placeholder="Ex.: Alpha Medical" />
+            </div>
+            <div class="field">
+              <label>Regime tributário</label>
+              <select id="clientRegime">
+                <option>Simples Nacional</option>
+                <option>Lucro Presumido</option>
+                <option>Lucro Real</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Responsável</label>
+              <input id="clientOwner" type="text" placeholder="Ex.: Marina" />
+            </div>
+            <div class="field">
+              <label>Risco operacional</label>
+              <select id="clientRisk">
+                <option>Baixo</option>
+                <option>Médio</option>
+                <option>Alto</option>
+              </select>
+            </div>
+          </div>
+          <button id="addClientBtn" class="btn btn-primary">Adicionar cliente</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Lista de clientes</h4></div>
+          <div id="clientsTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="screen-tasks" class="screen">
+        <div class="section-header">
+          <div>
+            <h3>Tarefas</h3>
+            <p>Cadastre, filtre e mova tarefas pelo fluxo.</p>
+          </div>
+          <div class="filter-inline">
+            <select id="taskFilterStatus">
+              <option value="">Todos os status</option>
+              <option>Nova</option>
+              <option>Em andamento</option>
+              <option>Em revisão</option>
+              <option>Concluída</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Nova tarefa</h4></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Título</label>
+              <input id="taskTitle" type="text" placeholder="Ex.: Conferir notas fiscais" />
+            </div>
+            <div class="field">
+              <label>Cliente</label>
+              <select id="taskClient"></select>
+            </div>
+            <div class="field">
+              <label>Responsável</label>
+              <input id="taskOwner" type="text" placeholder="Ex.: Paulo" />
+            </div>
+            <div class="field">
+              <label>Prioridade</label>
+              <select id="taskPriority">
+                <option>Baixa</option>
+                <option>Média</option>
+                <option>Alta</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Status</label>
+              <select id="taskStatus">
+                <option>Nova</option>
+                <option>Em andamento</option>
+                <option>Em revisão</option>
+                <option>Concluída</option>
+              </select>
+            </div>
+          </div>
+          <button id="addTaskBtn" class="btn btn-primary">Adicionar tarefa</button>
+        </div>
+
+        <div class="kanban-grid">
+          <div class="panel">
+            <div class="panel-header"><h4>Nova</h4></div>
+            <div id="colNova" class="card-stack"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h4>Em andamento</h4></div>
+            <div id="colAndamento" class="card-stack"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h4>Em revisão</h4></div>
+            <div id="colRevisao" class="card-stack"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h4>Concluída</h4></div>
+            <div id="colConcluida" class="card-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-pending" class="screen">
+        <div class="section-header">
+          <div>
+            <h3>Pendências</h3>
+            <p>Registre, filtre e resolva o que está travando a operação.</p>
+          </div>
+          <div class="filter-inline">
+            <select id="pendingFilterLevel">
+              <option value="">Todos os níveis</option>
+              <option>Normal</option>
+              <option>Atenção</option>
+              <option>Crítico</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Nova pendência</h4></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Descrição</label>
+              <input id="pendingDescription" type="text" placeholder="Ex.: Extrato bancário não enviado" />
+            </div>
+            <div class="field">
+              <label>Cliente</label>
+              <select id="pendingClient"></select>
+            </div>
+            <div class="field">
+              <label>Nível</label>
+              <select id="pendingLevel">
+                <option>Normal</option>
+                <option>Atenção</option>
+                <option>Crítico</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Status</label>
+              <select id="pendingStatus">
+                <option>Aberta</option>
+                <option>Resolvida</option>
+              </select>
+            </div>
+          </div>
+          <button id="addPendingBtn" class="btn btn-primary">Adicionar pendência</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Lista de pendências</h4></div>
+          <div id="pendingTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="screen-documents" class="screen">
+        <div class="section-header">
+          <div>
+            <h3>Documentos</h3>
+            <p>Cadastre documentos e acompanhe situação por cliente.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Novo documento</h4></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Nome do arquivo</label>
+              <input id="docName" type="text" placeholder="Ex.: extrato_fev_2026.pdf" />
+            </div>
+            <div class="field">
+              <label>Cliente</label>
+              <select id="docClient"></select>
+            </div>
+            <div class="field">
+              <label>Categoria</label>
+              <select id="docCategory">
+                <option>Fiscal</option>
+                <option>Contábil</option>
+                <option>DP</option>
+                <option>Societário</option>
+                <option>Bancário</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Status</label>
+              <select id="docStatus">
+                <option>Recebido</option>
+                <option>Em análise</option>
+                <option>Validado</option>
+                <option>Inconsistente</option>
+              </select>
+            </div>
+          </div>
+          <button id="addDocBtn" class="btn btn-primary">Adicionar documento</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Lista de documentos</h4></div>
+          <div id="documentsTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="screen-knowledge" class="screen">
+        <div class="section-header">
+          <div>
+            <h3>Biblioteca Operacional</h3>
+            <p>Monte a memória técnica do escritório.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h4>Novo artigo</h4></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Título</label>
+              <input id="knowledgeTitle" type="text" placeholder="Ex.: Checklist de fechamento mensal" />
+            </div>
+            <div class="field">
+              <label>Categoria</label>
+              <select id="knowledgeCategory">
+                <option>Fiscal</option>
+                <option>Contábil</option>
+                <option>DP</option>
+                <option>Societário</option>
+                <option>Atendimento</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label>Conteúdo</label>
+              <textarea id="knowledgeContent" rows="4" placeholder="Escreva o procedimento, orientação ou resposta padrão..."></textarea>
+            </div>
+          </div>
+          <button id="addKnowledgeBtn" class="btn btn-primary">Adicionar artigo</button>
+        </div>
+
+        <div id="knowledgeGrid" class="knowledge-grid"></div>
+      </section>
+
+      <section id="screen-copilot" class="screen">
+        <div class="section-header">
+          <div>
+            <h3>Copiloto IA</h3>
+            <p>Assistente interno simulado com respostas baseadas nos dados do protótipo.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="chatBox" class="chat-box">
+            <div class="bubble bot">Olá. Posso te ajudar com clientes, tarefas, pendências, documentos e artigos da biblioteca.</div>
+          </div>
+          <div class="copilot-row">
+            <input id="copilotInput" type="text" placeholder="Ex.: quais pendências críticas estão abertas?" />
+            <button id="sendCopilotBtn" class="btn btn-primary">Perguntar</button>
+          </div>
+          <div class="suggestions">
+            <button class="chip-btn">Quais pendências críticas estão abertas?</button>
+            <button class="chip-btn">Me diga os clientes com risco alto</button>
+            <button class="chip-btn">Resumo das tarefas em andamento</button>
+            <button class="chip-btn">Quais artigos existem na biblioteca?</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Editar</h3>
+        <button id="closeModalBtn" class="btn-inline">Fechar</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
